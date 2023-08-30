@@ -1,1 +1,3 @@
-Welcome to the wasp wiki!
+# WASP 🐝
+## Woew! Another starter plugin
+
