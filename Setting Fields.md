@@ -27,7 +27,7 @@ class My_Class_Of_Fields extends WASP_Setting_Fields
 		$fields = array(
 			'field_a'	=> array(
 				'label'		=> __( 'Title', 'text-domain' ),
-				'option'	=> 'field_a',
+				'meta'		=> 'field_a',
 				'type'		=> 'text',
 				'lang'		=> array(),
 			),
