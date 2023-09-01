@@ -24,4 +24,4 @@ class My_Plugin_Admin_Page extends WASP_Admin_Page
 }
 ```
 
-Ver [[Setting Fiields]] para agregar campos a la **Página de Administración**
+Ver [[Setting Fields]] para agregar campos a la **Página de Administración**
