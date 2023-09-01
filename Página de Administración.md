@@ -2,7 +2,7 @@
 
 La **Página de Administración** es generada a través de la clase [`WASP_Admin_Page`](https://github.com/themingisprose/wasp/blob/main/classes/admin/class.wasp-admin-page.php) 
 
-De igual manera se puede crear una nueva clase y sobre escribir los valores de las propiedades de dicha clase:
+De igual manera se puede crear una nueva clase y sobre escribir los valores predeterminados de las propiedades de `WASP_Admin_Page`:
 
 ```php
 class My_Plugin_Admin_Page extends WASP_Admin_Page
@@ -24,3 +24,4 @@ class My_Plugin_Admin_Page extends WASP_Admin_Page
 }
 ```
 
+Ver [[Setting Fiields]] para agregar campos a la **Página de Administración**
