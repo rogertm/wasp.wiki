@@ -1,13 +1,12 @@
 # WASP 🐝
+
 ### Woew! Another starter plugin
 
 
 
 ## Introducción
 
-- **WASP** es un _starter_ plugin que facilita el desarrollo con WordPress. Puede ser usado como framework para crear Custom Post Types (CPT), Taxonomías, Meta Boxes, Páginas de administración usando la [Settings API](https://developer.wordpress.org/apis/settings/), etc.
-
-- **WASP** tiene soporte para [WPML](https://wpml.org/).
+**WASP** es un _starter_ plugin que facilita el desarrollo con WordPress. Puede ser usado como framework para crear Custom Post Types (CPT), Taxonomías, Meta Boxes, Páginas de administración usando la [Settings API](https://developer.wordpress.org/apis/settings/), etc.
 
 
 
