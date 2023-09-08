@@ -30,3 +30,5 @@ new My_Plugin_Admin_Page;
 ```
 
 Ver [[Setting Fields]] para agregar campos a la **Página de Administración**
+
+Referencia [`add_menu_page()`](https://developer.wordpress.org/reference/functions/add_menu_page/) .

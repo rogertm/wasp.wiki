@@ -41,3 +41,5 @@ new My_Plugin_Admin_Page_Setting_Fields;
 Las propiedades `slug`, `option_group` y `option_name` tienen que coincidir con `menu_slug`, `option_group` y `option_name` de la clase [`WASP_Admin_Page`](https://github.com/themingisprose/wasp/blob/main/classes/admin/class.wasp-admin-page.php)  respectivamente, o de una clase hija de esta, o de una clase creada para generar un submenú de la Página de Administración. 
 
 Ver [[Página de Administración]] y [[Submenú Página de Administración]].
+
+Referencia [Settings API](https://developer.wordpress.org/apis/settings/).

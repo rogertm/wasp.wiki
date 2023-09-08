@@ -27,5 +27,7 @@ La propiedad `parent_slug` debe coincidir con `menu_slug` de la clase `WASP_Admi
 
 Ver [[Página de Administración]].
 
-Ver [[Setting Fields]] para agregar campos a la **Submenú Página de Administración**
+Ver [[Setting Fields]] para agregar campos a la **Submenú Página de Administración**.
+
+Referencia [`add_submenu_page()`](https://developer.wordpress.org/reference/functions/add_submenu_page/).
 
