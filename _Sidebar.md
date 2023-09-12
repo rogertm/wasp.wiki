@@ -5,4 +5,5 @@
 * [[Submenú Página de Administración]]
 * [[Setting Fields]]
 * [[Custom Post Type]]
+* [[Meta Box]]
 
