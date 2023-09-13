@@ -36,4 +36,4 @@ class My_Plugin_Custom_Post_Type_Meta_Box extends WASP_Meta_Box
 new My_Plugin_Custom_Post_Type_Meta_Box;
 ```
 
-Referencia [`add_meta_box()`](https://developer.wordpress.org/reference/functions/add_meta_box/)
+Referencia [`add_meta_box()`](https://developer.wordpress.org/reference/functions/add_meta_box/).

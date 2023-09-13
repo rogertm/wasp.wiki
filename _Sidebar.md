@@ -6,4 +6,5 @@
 * [[Setting Fields]]
 * [[Custom Post Type]]
 * [[Meta Box]]
+* [[Taxonomy]]
 
