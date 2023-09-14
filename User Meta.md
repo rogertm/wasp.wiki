@@ -25,10 +25,11 @@ class My_Plugin_User_Meta extends WASP_User_Meta
 new My_Plugin_User_Meta;
 ```
 
-- Referencias:
-    - Hook [`show_user_profile`](https://developer.wordpress.org/reference/hooks/show_user_profile/).
-    - Hook [`edit_user_profile`](https://developer.wordpress.org/reference/hooks/edit_user_profile/).
-    - Hook [`user_new_form`](https://developer.wordpress.org/reference/hooks/user_new_form/).
-    - Hook [`personal_options_update`](https://developer.wordpress.org/reference/hooks/personal_options_update/).
-    - Hook [`edit_user_profile_update`](https://developer.wordpress.org/reference/hooks/edit_user_profile_update/).
-    - Hook [`user_register`](https://developer.wordpress.org/reference/hooks/user_register/).
+### Referencias
+
+- Hook [`show_user_profile`](https://developer.wordpress.org/reference/hooks/show_user_profile/).
+- Hook [`edit_user_profile`](https://developer.wordpress.org/reference/hooks/edit_user_profile/).
+- Hook [`user_new_form`](https://developer.wordpress.org/reference/hooks/user_new_form/).
+- Hook [`personal_options_update`](https://developer.wordpress.org/reference/hooks/personal_options_update/).
+- Hook [`edit_user_profile_update`](https://developer.wordpress.org/reference/hooks/edit_user_profile_update/).
+- Hook [`user_register`](https://developer.wordpress.org/reference/hooks/user_register/).

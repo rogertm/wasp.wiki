@@ -1,12 +1,8 @@
 # Página de Administración
 
-La **Página de Administración** es generada a través de la clase [`WASP_Admin_Page`](https://github.com/themingisprose/wasp/blob/main/classes/admin/class.wasp-admin-page.php) 
+## `abstract class WASP_Admin_Page`
 
-```php
-new WASP_Admin_Page;
-```
-
-De igual manera se puede crear una clase hija de `WASP_Admin_Page` y sobre escribir los valores predeterminados de sus propiedades.
+Para crear una **Página de Administración** debemos crear una clase hija de `WASP_Admin_Page`.
 
 ```php
 class My_Plugin_Admin_Page extends WASP_Admin_Page
@@ -29,6 +25,7 @@ class My_Plugin_Admin_Page extends WASP_Admin_Page
 new My_Plugin_Admin_Page;
 ```
 
-Ver [[Setting Fields]] para agregar campos a la **Página de Administración**
+### Referencias
 
-Referencia [`add_menu_page()`](https://developer.wordpress.org/reference/functions/add_menu_page/) .
+- Ver [[Setting Fields]] para agregar campos a la **Página de Administración**
+- Function [`add_menu_page()`](https://developer.wordpress.org/reference/functions/add_menu_page/) .

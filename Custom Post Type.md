@@ -1,5 +1,7 @@
 # Custom Post Type
 
+## `abstract class WASP_Custom_Post_Type`
+
 Para crear nuevos *post types* debemos crear una clase extendida de `WASP_Custom_Post_Type`
 
 ```php
@@ -25,4 +27,6 @@ new My_Plugin_Custom_Post_Type;
 
 La propiedad `labels` hace referencia a `$args['labels']` en la función `register_post_type()`, `args` al resto de los argumentos pasados a esta función.
 
-Referencia [`register_post_type()`](https://developer.wordpress.org/reference/functions/register_post_type/).
+### Referencias
+
+- Function [`register_post_type()`](https://developer.wordpress.org/reference/functions/register_post_type/).

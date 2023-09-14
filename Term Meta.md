@@ -1,5 +1,7 @@
 # Term Meta
 
+## `abstract class WASP_Term_Meta`
+
 Para agregar _custom fields_ a las [[taxonomías|Taxonomy]] debemos crear una clase hija de `WASP_Term_Meta`.
 
 ```php
@@ -29,4 +31,7 @@ class My_Plugin_Term_Meta extends WASP_Term_Meta
 new My_Plugin_Term_Meta;
 ```
 
-Referencias [`{$taxonomy}_add_form_fields`](https://developer.wordpress.org/reference/hooks/taxonomy_add_form_fields/) y  [`{$taxonomy}_edit_form_fields`](https://developer.wordpress.org/reference/hooks/taxonomy_edit_form_fields/).
+### Referencias
+
+- Hook [`{$taxonomy}_add_form_fields`](https://developer.wordpress.org/reference/hooks/taxonomy_add_form_fields/).
+- Hook [`{$taxonomy}_edit_form_fields`](https://developer.wordpress.org/reference/hooks/taxonomy_edit_form_fields/).

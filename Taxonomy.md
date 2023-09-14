@@ -1,5 +1,7 @@
 # Taxonomy
 
+## `abstract class WASP_Taxonomy`
+
 Para crear taxonomías debemos crear una nueva clase extendida de `WASP_Taxonomy`
 
 ```php
@@ -21,4 +23,6 @@ new My_Plugin_Custom_Taxonomy;
 
 La propiedad `labels` hace referencia a `$args['labels']` en la función `register_taxonomy()`, `args` al resto de los argumentos pasados a esta función.
 
-Referencia [`register_taxonomy()`](https://developer.wordpress.org/reference/functions/register_taxonomy/).
+### Referencias
+
+- Function [`register_taxonomy()`](https://developer.wordpress.org/reference/functions/register_taxonomy/).
