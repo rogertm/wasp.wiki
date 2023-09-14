@@ -7,4 +7,5 @@
 * [[Custom Post Type]]
 * [[Meta Box]]
 * [[Taxonomy]]
+* [[Term Meta]]
 
