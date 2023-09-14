@@ -1,5 +1,3 @@
-# User Meta
-
 ## `abstract class WASP_User_Meta`
 
 Podemos agregar _custom fields_ a la página de edición de cada usuario creando una nueva clase hija de `WASP_User_Meta`

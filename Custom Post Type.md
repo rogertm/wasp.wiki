@@ -1,5 +1,3 @@
-# Custom Post Type
-
 ## `abstract class WASP_Custom_Post_Type`
 
 Para crear nuevos *post types* debemos crear una clase extendida de `WASP_Custom_Post_Type`

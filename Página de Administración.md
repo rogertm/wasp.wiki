@@ -1,5 +1,3 @@
-# Página de Administración
-
 ## `abstract class WASP_Admin_Page`
 
 Para crear una **Página de Administración** debemos crear una clase hija de `WASP_Admin_Page`.

@@ -1,5 +1,3 @@
-# Meta Box
-
 ## `abstract class WASP_Meta_Box`
 
 Para crear **Meta Boxes** o _custom fields_ debemos crear una clase que extendida de `WASP_Meta_Box` 

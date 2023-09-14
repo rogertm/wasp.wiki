@@ -1,5 +1,3 @@
-# Setting Fields
-
 ## `abstract class WASP_Setting_Fields`
 
 **WASP** usa la [Settings API](https://developer.wordpress.org/apis/settings/) de WordPress para agregar campos a la [[Página de Administración]], con tal objetivo debemos crear una nueva clase que extienda a `WASP_Setting_Fields`.

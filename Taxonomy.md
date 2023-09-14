@@ -1,5 +1,3 @@
-# Taxonomy
-
 ## `abstract class WASP_Taxonomy`
 
 Para crear taxonomías debemos crear una nueva clase extendida de `WASP_Taxonomy`

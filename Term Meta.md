@@ -1,5 +1,3 @@
-# Term Meta
-
 ## `abstract class WASP_Term_Meta`
 
 Para agregar _custom fields_ a las [[taxonomías|Taxonomy]] debemos crear una clase hija de `WASP_Term_Meta`.

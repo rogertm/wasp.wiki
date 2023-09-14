@@ -1,5 +1,3 @@
-# Submenú Página de Administración
-
 ## `abstract class WASP_Admin_Sub_Menu_Page`
 
 Podemos agregar un submenú a la [[Página de Administración]] creando una nueva clase hija de `WASP_Admin_Sub_Menu_Page`
