@@ -1,4 +1,4 @@
-## WASP 🐝 Woew! Another starter plugin
+## WASP 🐝 &bull; Woew! Another starter plugin
 
 ## Introducción
 
