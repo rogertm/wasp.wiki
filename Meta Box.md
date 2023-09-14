@@ -20,14 +20,11 @@ class My_Plugin_Custom_Post_Type_Meta_Box extends WASP_Meta_Box
 	function fields()
 	{
 		$fields = array(
-			'my_custom_field'	=> array(
-				'label'	=> __( 'My custom field', 'text-domain' ),
-				'meta'	=> 'my_custom_field'
+			'field_name'	=> array(
+				'label'		=> __( 'Title', 'text-domain' ),
+				'meta'		=> 'field_name'
 			),
-			'another_custom_field'	=> array(
-				'label'	=> __( 'Another custom field', 'text-domain' ),
-				'meta'	=> 'another_custom_field'
-			)
+			/** more fields here */
 		);
 
 		return $fields;
