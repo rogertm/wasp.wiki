@@ -1,11 +1,14 @@
-## `abstract class WASP_Setting_Fields`
+## `abstract class Setting_Fields`
 
-**WASP** usa la [Settings API](https://developer.wordpress.org/apis/settings/) de WordPress para agregar campos a la [[Página de Administración]], con tal objetivo debemos crear una nueva clase que extienda a `WASP_Setting_Fields`.
+**WASP** usa la [Settings API](https://developer.wordpress.org/apis/settings/) de WordPress para agregar campos a la [[Página de Administración]], con tal objetivo debemos crear una nueva clase que extienda a `WASP\Setting_Fields\Setting_Fields`.
 
-Se debe crear una clase hija de `WASP_Admin_Page` o `WASP_Admin_Sub_Menu_Page`.
+Se debe crear una clase hija de `WASP\Admin\Admin_Page` o `WASP\Admin\Admin_Sub_Menu_Page`.
 
 ```php
-class My_Plugin_Admin_Page_Setting_Fields extends WASP_Setting_Fields
+<?php
+use WASP\Setting_Fields\Setting_Fields;
+
+class My_Plugin_Admin_Page_Setting_Fields extends Setting_Fields
 {
 
 	function __construct()
@@ -38,7 +41,7 @@ class My_Plugin_Admin_Page_Setting_Fields extends WASP_Setting_Fields
 new My_Plugin_Admin_Page_Setting_Fields;
 ```
 
-Las propiedades `slug`, `option_group` y `option_name` tienen que coincidir con `menu_slug`, `option_group` y `option_name` de la clase [`WASP_Admin_Page`](https://github.com/themingisprose/wasp/blob/main/classes/admin/class.wasp-admin-page.php)  respectivamente, o de una clase hija de esta, o de una clase creada para generar un submenú de la Página de Administración. 
+Las propiedades `slug`, `option_group` y `option_name` tienen que coincidir con `menu_slug`, `option_group` y `option_name` de la clase [`WASP\Admin\Admin_Page`](https://github.com/themingisprose/wasp/blob/main/classes/admin/class.wasp-admin-page.php)  respectivamente, o de una clase hija de esta, o de una clase creada para generar un submenú de la Página de Administración. 
 
 ### Referencias
 

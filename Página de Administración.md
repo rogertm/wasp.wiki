@@ -1,9 +1,12 @@
-## `abstract class WASP_Admin_Page`
+## `abstract class Admin_Page`
 
-Para crear una **Página de Administración** debemos crear una clase hija de `WASP_Admin_Page`.
+Para crear una **Página de Administración** debemos crear una clase hija de `WASP\Admin\Admin_Page`.
 
 ```php
-class My_Plugin_Admin_Page extends WASP_Admin_Page
+<?php
+use WASP\Admin\Admin_Page;
+
+class My_Plugin_Admin_Page extends Admin_Page
 {
 
 	function __construct()

@@ -1,10 +1,12 @@
-## `abstract class WASP_User_Meta`
+## `abstract class User_Meta`
 
-Podemos agregar _custom fields_ a la página de edición de cada usuario creando una nueva clase hija de `WASP_User_Meta`
+Podemos agregar _custom fields_ a la página de edición de cada usuario creando una nueva clase hija de `WASP\Users\User_Meta`.
 
 ```php
 <?php
-class My_Plugin_User_Meta extends WASP_User_Meta
+use WASP\Users\User_Meta;
+
+class My_Plugin_User_Meta extends User_Meta
 {
 
 	function fields()

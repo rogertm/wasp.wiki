@@ -1,10 +1,12 @@
-## `abstract class WASP_Custom_Post_Type`
+## `abstract class Custom_Post_Type`
 
-Para crear nuevos *post types* debemos crear una clase extendida de `WASP_Custom_Post_Type`
+Para crear nuevos *post types* debemos crear una clase extendida de `WASP\Posts\Custom_Post_Type`.
 
 ```php
 <?php
-class My_Plugin_Custom_Post_Type extends WASP_Custom_Post_Type
+use WASP\Posts\Custom_Post_Type;
+
+class My_Plugin_Custom_Post_Type extends Custom_Post_Type
 {
 	function __construct()
 	{

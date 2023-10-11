@@ -1,13 +1,14 @@
-## `class WASP_Html`
+## `class HTML`
 
-**WASP** usa la clase `WASP_Html` para generar los campos de los formularios en todas las clases que usan el método abstracto `fields()`.
+**WASP** usa la clase `WASP\Helpers\HTML` para generar los campos de los formularios en todas las clases que usan el método abstracto `fields()`.
 
-El método abstracto `fields()` retorna un `array` que es el que se le pasa como primer argumento a `WASP_Html::field()`.
+El método abstracto `fields()` retorna un `array` que es el que se le pasa como primer argumento a `WASP\Helpers\HTML::field()`.
 
 ### Uso
 
 ```php
-WASP_Html::field( array $args, string $value );
+use WASP\Helpers\HTML;
+HTML::field( array $args, string $value );
 ```
 
 ### Parámetros

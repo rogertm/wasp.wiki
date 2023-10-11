@@ -1,10 +1,12 @@
-## `abstract class WASP_Taxonomy`
+## `abstract class Taxonomy`
 
-Para crear taxonomías debemos crear una nueva clase extendida de `WASP_Taxonomy`
+Para crear taxonomías debemos crear una nueva clase extendida de `WASP\Taxonomy\Taxonomy`.
 
 ```php
 <?php
-class My_Plugin_Custom_Taxonomy extends WASP_Taxonomy
+use WASP\Taxonomy\Taxonomy;
+
+class My_Plugin_Custom_Taxonomy extends Taxonomy
 {
 
 	function __construct()
