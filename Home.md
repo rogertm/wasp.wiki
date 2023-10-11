@@ -33,12 +33,12 @@ Puedes generar tu propio repositorio a partir de este y usarlo como un _template
 
 Es recomendable; pero no obligatorio, cambiar algunas cosas para una mayor facilidad a la hora de trabajar:
 
-1. **Prefijo de clases**: Buscar `WASP_` y reemplazar por `Your_Class_Prefix_`.
+1. **Namespace**: Buscar `WASP\` y reemplazar por `Your_Namespace\`.
 2. **Prefijo de funciones**: Buscar `wasp_` y reemplazar por `your_function_prefix_`.
 3. **Text domain**: Buscar `'wasp'` (entre comillas simples) y reemplazar por `'your-text-domain'`.
 4. **Slug**: Buscar `wasp-` y reemplazar por `your-slug-`.
 5. **Comentarios y documentación**: Buscar `WASP` y reemplazar por `Your project name`.
-6. **Archivos**: Buscar todos los archivos dentro del directorio `/classes` y cambiar el `slug` de cada uno por el que se ha especificado en el paso **4**. Ej: `class.wasp-admin-page.php` por `class.your-slug-admin-page.php`. Hacer lo mismo con el archivo `wasp.php`en la raíz del plugin.
+6. **Archivos**: Buscar todos los archivos dentro del directorio `/classes` y cambiar el `slug` de cada uno por el que se ha especificado en el paso **4**. Ej: `class-wasp-admin-page.php` por `class-your-slug-admin-page.php`. Hacer lo mismo con el archivo `wasp.php`en la raíz del plugin.
 7. Editar la cabecera del plugin según sea necesario.
 
 Es importante seguir estos pasos en el mismo orden que se muestran.
@@ -52,7 +52,7 @@ Puedes desarrollar tu propio plugin y heredar a todas las funcionalidades que br
 ```php
 <?php
 /**
- * Plugin Name: WASP Child
+ * Plugin Name: WASP Child 🐝
  * Description: Wow! Another starter "Child" plugin
  * Plugin URI: https://github.com/themingisprose/wasp
  * Author: RogerTM
