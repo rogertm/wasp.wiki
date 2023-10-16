@@ -10,4 +10,5 @@
 * [[Taxonomy]]
 * [[Term Meta]]
 * [[User Meta]]
+* [[Namespaces & Classes]]
 
