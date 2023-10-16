@@ -1,10 +1,10 @@
 ## `abstract class Meta_Box`
 
-Para crear **Meta Boxes** o _custom fields_ debemos crear una clase que extendida de `WASP\Posts\Meta_Box` .
+Para crear **Meta Boxes** o _custom fields_ debemos crear una clase que extendida de `WASP\Meta_Box\Meta_Box` .
 
 ```php
 <?php
-use WASP\Posts\Meta_Box;
+use WASP\Meta_Box\Meta_Box;
     
 class My_Plugin_Custom_Post_Type_Meta_Box extends Meta_Box
 {

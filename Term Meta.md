@@ -1,10 +1,10 @@
-## `abstract class WASP_Term_Meta`
+## `abstract class Term_Meta`
 
-Para agregar _custom fields_ a las [[taxonomías|Taxonomy]] debemos crear una clase hija de `WASP\Taxonomy\Term_Meta`.
+Para agregar _custom fields_ a las [[taxonomías|Taxonomy]] debemos crear una clase hija de `WASP\Terms\Term_Meta`.
 
 ```php
 <?php
-use WASP\Taxonomy\Term_Meta;
+use WASP\Terms\Term_Meta;
 
 class My_Plugin_Term_Meta extends Term_Meta
 {
