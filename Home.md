@@ -2,9 +2,34 @@
 
 ## Introducción
 
-**WASP** es un _starter_ plugin que facilita el desarrollo con WordPress. Puede ser usado como framework para crear Custom Post Types (CPT), Taxonomías, Meta Boxes, Páginas de administración usando la [Settings API](https://developer.wordpress.org/apis/settings/), etc.
+**WASP** es un _starter_ plugin que facilita el desarrollo con WordPress. Con él podrás crear tus propios plugins de manera rápida, fácil y sencilla. **WASP** Puede ser usado como framework para crear Custom Post Types, Taxonomías, Meta Boxes, Páginas de administración, Terms Meta, Users Meta, etc.
 
+**WASP** provee un conjunto de clases a las que solo le debes pasar un grupo de parámetros para crear los elementos que componen tu plugin. 
 
+**Tan fácil como:**
+
+```php
+<?php
+use WASP\Posts\Post_Type;
+
+class My_Plugin_Custom_Post_Type extends Post_Type
+{
+	function __construct()
+	{
+		parent::__construct();
+
+		// CPT slug
+		$this->post_type = 'my-cpt-slug';
+
+		// CPT labels
+		$this->labels = array( ... );
+
+		// CPT arguments
+		$this->args = array( ... );
+	}
+}
+new My_Plugin_Custom_Post_Type;
+```
 
 ## Instalación
 
@@ -20,8 +45,6 @@ Puedes clonar este repositorio directamente desde GitHub.
 $ cd /path/to/your/wordpress-site/wp-content/plugins/
 $ git clone git@github.com:themingisprose/wasp.git
 ```
-
-
 
 ## Modo de uso
 
@@ -75,12 +98,8 @@ else
 /** Your code goes here 😎 */
 ```
 
-
-
 ## Licencia
 
 **WASP** es un programa de código abierto y se distribuye bajo licencia [GNU General Public License v2.0](https://github.com/themingisprose/wasp/blob/main/LICENSE).
-
-
 
 _Happy coding!_
