@@ -24,6 +24,13 @@ class My_Plugin_User_Meta extends User_Meta
 }
 new My_Plugin_User_Meta;
 ```
+Los campos personalizados definidos en el método `fields()` aparecerán en la pantalla de creación y edición de cada usuario.
+
+Para recuperar el valor de cada campo se debe usar la función `get_user_meta()`.
+
+```php
+get_user_meta( $user_id, 'field_name', true );
+```
 
 ### Referencias
 
@@ -33,3 +40,4 @@ new My_Plugin_User_Meta;
 - Hook [`personal_options_update`](https://developer.wordpress.org/reference/hooks/personal_options_update/).
 - Hook [`edit_user_profile_update`](https://developer.wordpress.org/reference/hooks/edit_user_profile_update/).
 - Hook [`user_register`](https://developer.wordpress.org/reference/hooks/user_register/).
+- Function [`get_user_meta()`](https://developer.wordpress.org/reference/functions/get_user_meta/).
