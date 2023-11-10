@@ -18,7 +18,7 @@ class My_Class_Admin_Sub_Menu_Page extends Admin_Sub_Menu_Page
 		$this->capability 		= 'manage_options';
 		$this->menu_slug		= 'my_plugin-setting-submenu-page';
 		$this->position 		= 2;
-		$this->dashboard_title	= __( 'My plugin submenu dashboard', 'wasp' );
+		$this->page_heading		= __( 'My plugin submenu dashboard', 'wasp' );
 		$this->option_group		= 'my_plugin_subsetting';
 	}
 }
