@@ -22,7 +22,6 @@ class My_Plugin_Admin_Page_Setting_Fields extends Setting_Fields
 		$this->section_title 	= __( 'My section title', 'text-domain' );
 		$this->field_id 		= 'my-field-id';
 		$this->field_title 		= __( 'My field title', 'text-domain' );
-		$this->wpml_field		= 'my_class_of_fields_filters_fields';
 	}
 
 	function fields()
