@@ -40,7 +40,7 @@ class My_Plugin_Admin_Page_Setting_Fields extends Setting_Fields
 new My_Plugin_Admin_Page_Setting_Fields;
 ```
 
-Las propiedades `slug`, `option_group` y `option_name` tienen que coincidir con `menu_slug`, `option_group` y `option_name` de la clase [`WASP\Admin\Admin_Page`](https://github.com/themingisprose/wasp/blob/main/classes/admin/class.wasp-admin-page.php)  respectivamente, o de una clase hija de esta, o de una clase creada para generar un submenú de la Página de Administración. 
+Las propiedades `slug`, `option_group` y `option_name` tienen que coincidir con `menu_slug`, `option_group` y `option_name` de la clase [`WASP\Admin\Admin_Page`](https://github.com/rogertm/wasp/blob/main/classes/admin/class.wasp-admin-page.php)  respectivamente, o de una clase hija de esta, o de una clase creada para generar un submenú de la Página de Administración.
 
 Para recuperar el valor de cada campo definido en el método `fields()` se debe acceder al método `get_option()` de la clase:
 

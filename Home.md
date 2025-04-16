@@ -1,3 +1,5 @@
+[![CodeFactor](https://www.codefactor.io/repository/github/rogertm/wasp/badge)](https://www.codefactor.io/repository/github/rogertm/wasp)
+
 ## WASP 🐝 &bull; Woew! Another starter plugin
 
 ## Introducción
@@ -35,7 +37,7 @@ new My_Plugin_Custom_Post_Type;
 
 ### Manual
 
-**WASP** se instala como cualquier otro plugin de WordPress, para ello debes descargar la [última versión](https://github.com/themingisprose/wasp/releases/latest), descompactar el archivo `.zip` y copiar su contenido en el directorio `wp-content/plugins/` de tu instalación de WordPress. O subirlo usando el instalador de plugins de WordPress.
+**WASP** se instala como cualquier otro plugin de WordPress, para ello debes descargar la [última versión](https://github.com/rogertm/wasp/releases/latest), descompactar el archivo `.zip` y copiar su contenido en el directorio `wp-content/plugins/` de tu instalación de WordPress. O subirlo usando el instalador de plugins de WordPress.
 
 ### Instalar vía Git
 
@@ -43,7 +45,7 @@ Puedes clonar este repositorio directamente desde GitHub.
 
 ```bash 
 $ cd /path/to/your/wordpress-site/wp-content/plugins/
-$ git clone git@github.com:themingisprose/wasp.git
+$ git clone git@github.com:rogertm/wasp.git
 ```
 
 ## Modo de uso
@@ -77,7 +79,7 @@ Puedes desarrollar tu propio plugin y heredar a todas las funcionalidades que br
 /**
  * Plugin Name: WASP Child 🐝
  * Description: Wow! Another starter "Child" plugin
- * Plugin URI: https://github.com/themingisprose/wasp
+ * Plugin URI: https://github.com/rogertm/wasp
  * Author: RogerTM
  * Author URI: https://rogertm.com
  * Version: 1.0.0
@@ -100,6 +102,6 @@ else
 
 ## Licencia
 
-**WASP** es un programa de código abierto y se distribuye bajo licencia [GNU General Public License v2.0](https://github.com/themingisprose/wasp/blob/main/LICENSE).
+**WASP** es un programa de código abierto y se distribuye bajo licencia [GNU General Public License v2.0](https://github.com/rogertm/wasp/blob/main/LICENSE).
 
 _Happy coding!_
