@@ -2,28 +2,38 @@
 
 Para crear una **Página de Administración** debemos crear una clase hija de `WASP\Admin\Admin_Page`.
 
+### Wasp Cli
+
+- [create:admin_page](cli/CommandCreateAdminPage.md)
+
+```bash
+php cli/wasp create:admin_page "WASP Dashboard"
+```
+
+### `wasp/classes/admin-page/class-wasp-admin-page-wasp-dashboard.php`
+
 ```php
 <?php
+namespace WASP\Admin;
+
 use WASP\Admin\Admin_Page;
 
-class My_Plugin_Admin_Page extends Admin_Page
+class Admin_Page_Wasp_Dashboard extends Admin_Page
 {
+    public function __construct()
+    {
+        parent::__construct();
 
-	function __construct()
-	{
-		parent::__construct();
-		$this->page_title 	= __( 'My Plugin Admin Page', 'text-domain' );
-		$this->menu_title 	= __( 'My Plugin', 'text-domain' );
-		$this->page_heading	= __( 'My Plugin Dashboard', 'text-domain' );
-		$this->capability 	= 'manage_options';
-		$this->menu_slug	= 'my_plugin-setting';
-		$this->option_group	= 'my_plugin_setting';
-		$this->option_name 	= 'my_plugin_options';
-		$this->icon_url 	= 'dashicons-chart-pie';
-		$this->position 	= 2;
-	}
+        $this->page_title   = __( 'WASP Dashboard Admin Page', 'wasp' );
+        $this->menu_title   = __( 'WASP Dashboard', 'wasp' );
+        $this->page_heading = __( 'WASP Dashboard Admin Page', 'wasp' );
+        $this->capability   = 'manage_options';
+        $this->menu_slug    = 'wasp-wasp-dashboard-setting';
+        $this->option_group = 'wasp_setting';
+        $this->option_name  = 'wasp_options';
+        $this->position     = 2;
+    }
 }
-new My_Plugin_Admin_Page;
 ```
 
 ### Referencias

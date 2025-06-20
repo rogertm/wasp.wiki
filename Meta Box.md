@@ -2,37 +2,45 @@
 
 Para crear **Meta Boxes** o _custom fields_ debemos crear una clase que extendida de `WASP\Meta_Box\Meta_Box` .
 
+### Wasp Cli
+
+- [create:meta_box](cli/CommandCreateMetaBox.md)
+
+```bash
+php cli/wasp create:meta_box "Book Data" wasp-book
+```
+
+### `wasp/classes/meta-box/class-wasp-meta-box-book-data.php`
+
 ```php
 <?php
+namespace WASP\Meta_Box;
+
 use WASP\Meta_Box\Meta_Box;
-    
-class My_Plugin_Custom_Post_Type_Meta_Box extends Meta_Box
+
+class Meta_Box_Book_Data extends Meta_Box
 {
-	function __construct()
-	{
-		parent::__construct();
-		$this->id				= 'my-post-custom-fields';
-		$this->title			= __( 'Custom Fields title', 'text-domain' );
-		$this->screen			= 'my-custom-post-type-slug';
-		$this->context			= 'advanced';
-		$this->priority			= 'default';
-		$this->callback_args	= null;
-	}
+    public function __construct()
+    {
+        parent::__construct();
 
-	function fields()
-	{
-		$fields = array(
-			'field_name'	=> array(
-				'label'		=> __( 'Title', 'text-domain' ),
-				'meta'		=> 'field_name'
-			),
-			/** more fields here */
-		);
+        $this->id           = 'wasp-book-data-custom-field';
+        $this->title        = __( 'Book Data', 'wasp' );
+        $this->screen       = 'wasp-book';
+        $this->context      = 'advanced';
+        $this->priority     = 'default';
+        $this->callback_args= null;
+    }
 
-		return $fields;
-	}
+    public function fields()
+    {
+        $fields = array(
+            // Define your custom fields here...
+        );
+
+        return apply_filters( 'wasp_book_data_custom_fields', $fields );
+    }
 }
-new My_Plugin_Custom_Post_Type_Meta_Box;
 ```
 
 Los campos personalizados definidos en el método `fields()` aparecerán en la pantalla de edición de cada post type, previamente definido en la propiedad `$screen`.
@@ -42,8 +50,6 @@ Para recuperar el valor de cada campo se debe usar la función `get_post_meta()`
 ```php
 get_post_meta( $post_id, 'field_name', true );
 ```
-
-
 
 ### Referencias
 

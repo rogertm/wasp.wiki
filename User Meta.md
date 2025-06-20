@@ -2,27 +2,33 @@
 
 Podemos agregar _custom fields_ a la página de edición de cada usuario creando una nueva clase hija de `WASP\Users\User_Meta`.
 
+### Wasp Cli
+
+- [create:user_meta](cli/CommandCreateUserMeta.md)
+
+```bash
+php cli/wasp create:user_meta "Address"
+```
+
+### `wasp/classes/user-meta/class-wasp-user-meta-address.php`
+
 ```php
 <?php
+namespace WASP\Users;
+
 use WASP\Users\User_Meta;
 
-class My_Plugin_User_Meta extends User_Meta
+class User_Meta_Address extends User_Meta
 {
+    public function fields()
+    {
+        $fields = array(
+            // Define your custom fields here...
+        );
 
-	function fields()
-	{
-		$fields = array(
-			'field_name'	=> array(
-				'label'		=> __( 'Title', 'text-domain' ),
-				'meta'		=> 'field_name'
-			),
-			/** more fields here */
-		);
-
-		return $fields;
-	}
+        return apply_filters('wasp_address_user_meta_fields', $fields);
+    }
 }
-new My_Plugin_User_Meta;
 ```
 Los campos personalizados definidos en el método `fields()` aparecerán en la pantalla de creación y edición de cada usuario.
 

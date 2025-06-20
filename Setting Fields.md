@@ -4,40 +4,45 @@
 
 Se debe crear una clase hija de `WASP\Admin\Admin_Page` o `WASP\Admin\Admin_Sub_Menu_Page`.
 
+### Wasp Cli
+
+- [create:setting_fields](cli/CommandCreateSettingFie)
+
+```bash
+php cli/wasp create:setting_fields "Tracking Codes" wasp-wasp-dashboard-setting
+```
+
+### `wasp/classes/setting-fields/class-wasp-setting-fields-tracking-codes.php`
 ```php
 <?php
+namespace WASP\Setting_Fields;
+
 use WASP\Setting_Fields\Setting_Fields;
 
-class My_Plugin_Admin_Page_Setting_Fields extends Setting_Fields
+class Setting_Fields_Tracking_Codes extends Setting_Fields
 {
+    public function __construct()
+    {
+        parent::__construct();
 
-	function __construct()
-	{
-		parent::__construct();
-        
-		$this->slug 			= 'my_plugin-setting';
-		$this->option_group 	= 'my_plugin_setting';
-		$this->option_name 		= 'my_plugin_options';
-		$this->section_id 		= 'my-section-id';
-		$this->section_title 	= __( 'My section title', 'text-domain' );
-		$this->field_id 		= 'my-field-id';
-		$this->field_title 		= __( 'My field title', 'text-domain' );
-	}
+        $this->slug          = 'wasp-wasp-dashboard-setting';
+        $this->option_group  = 'wasp_setting';
+        $this->option_name   = 'wasp_options';
+        $this->section_id    = 'tracking-codes-section-id';
+        $this->section_title = __( 'Tracking Codes', 'wasp' );
+        $this->field_id      = 'tracking-codes-field-id';
+        $this->field_title   = __( 'Tracking Codes fields', 'wasp' );
+    }
 
-	function fields()
-	{
-		$fields = array(
-			'field_name'	=> array(
-				'label'		=> __( 'Title', 'text-domain' ),
-				'meta'		=> 'field_name'
-			),
-			/** more fields here */
-		);
+    public function fields()
+    {
+        $fields = array(
+            // Define your custom fields here...
+        );
 
-		return $fields;
-	}
+        return apply_filters('wasp_tracking_codes_custom_fields', $fields);
+    }
 }
-new My_Plugin_Admin_Page_Setting_Fields;
 ```
 
 Las propiedades `slug`, `option_group` y `option_name` tienen que coincidir con `menu_slug`, `option_group` y `option_name` de la clase [`WASP\Admin\Admin_Page`](https://github.com/rogertm/wasp/blob/main/classes/admin/class.wasp-admin-page.php)  respectivamente, o de una clase hija de esta, o de una clase creada para generar un submenú de la Página de Administración.
@@ -45,7 +50,7 @@ Las propiedades `slug`, `option_group` y `option_name` tienen que coincidir con 
 Para recuperar el valor de cada campo definido en el método `fields()` se debe acceder al método `get_option()` de la clase:
 
 ```php
-$var = new My_Plugin_Admin_Page_Setting_Fields;
+$var = new WASP\Setting_Fields\Setting_Fields_Tracking_Codes;
 echo $var->get_option( 'field_name' );
 ```
 
