@@ -4,7 +4,7 @@ Para crear **Meta Boxes** o _custom fields_ debemos crear una clase que extendid
 
 ### Wasp Cli
 
-- [create:meta_box](cli/CommandCreateMetaBox.md)
+- [create:meta_box|CommandCreateMetaBox]
 
 ```bash
 php cli/wasp create:meta_box "Book Data" wasp-book

@@ -4,7 +4,7 @@ Para crear nuevos *post types* debemos crear una clase extendida de `WASP\Posts\
 
 ### Wasp Cli
 
-- [create:post_type](cli/CommandCreatePostType.md)
+- [create:post_type|CommandCreatePostType]
 
 ```bash
 php cli/wasp create:post_type "Book"

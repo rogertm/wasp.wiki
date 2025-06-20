@@ -4,7 +4,7 @@ Podemos agregar _custom fields_ a la página de edición de cada usuario creando
 
 ### Wasp Cli
 
-- [create:user_meta](cli/CommandCreateUserMeta.md)
+- [create:user_meta|CommandCreateUserMeta]
 
 ```bash
 php cli/wasp create:user_meta "Address"

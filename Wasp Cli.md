@@ -17,19 +17,19 @@ php cli/wasp create:post_type "Book"
 
 #### `project:`
 
-- [project:new](cli/CommandProjectNew.md)
-- [project:rename]((cli/CommandProjectRename.md))
+- [project:new|CommandProjectNew]
+- [project:rename|CommandProjectRename]
 
 #### `create:`
 
-- [create:admin_page](cli/CommandCreateAdminPage.md)
-- [create:admin_subpage](cli/CommandCreateAdminSubPage.md)
-- [create:setting_fields](cli/CommandCreateSettingFie)
-- [create:post_type](cli/CommandCreatePostType.md)
-- [create:meta_box](cli/CommandCreateMetaBox.md)
-- [create:taxonomy](cli/CommandCreateTaxonomy.md)
-- [create:term_meta](cli/CommandCreateTermMeta.md)
-- [create:user_meta](cli/CommandCreateUserMeta.md)
+- [create:admin_page|CommandCreateAdminPage]
+- [create:admin_subpage|CommandCreateAdminSubPage]
+- [create:setting_fields|CommandCreateSettingFields]
+- [create:post_type|CommandCreatePostType]
+- [create:meta_box|CommandCreateMetaBox]
+- [create:taxonomy|CommandCreateTaxonomy]
+- [create:term_meta|CommandCreateTermMeta]
+- [create:user_meta|CommandCreateUserMeta]
 
 ### Nota
 
