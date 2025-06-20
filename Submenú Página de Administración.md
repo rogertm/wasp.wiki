@@ -4,7 +4,7 @@ Podemos agregar un submenú a la [[Página de Administración]] creando una nuev
 
 ### Wasp Cli
 
-- [create:admin_subpage|CommandCreateAdminSubPage.md]
+- [[create:admin_subpage|CommandCreateAdminSubPage.md]]
 
 ```bash
 php cli/wasp create:admin_subpage "WASP Config" wasp-wasp-dashboard-setting

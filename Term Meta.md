@@ -4,7 +4,7 @@ Para agregar _custom fields_ a las [[taxonomías|Taxonomy]] debemos crear una cl
 
 ### Wasp Cli
 
-- [create:term_meta|CommandCreateTermMeta]
+- [[create:term_meta|CommandCreateTermMeta]]
 
 ```bash
 php cli/wasp create:term_meta "Specs" wasp-genre

@@ -4,7 +4,7 @@ Para crear taxonomías debemos crear una nueva clase extendida de `WASP\Taxonomy
 
 ### Wasp Cli
 
-- [create:taxonomy|CommandCreateTaxonomy]
+- [[create:taxonomy|CommandCreateTaxonomy]]
 
 ```bash
 php cli/wasp create:taxonomy "Genre" wasp-book

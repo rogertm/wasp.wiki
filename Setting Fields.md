@@ -6,7 +6,7 @@ Se debe crear una clase hija de `WASP\Admin\Admin_Page` o `WASP\Admin\Admin_Sub_
 
 ### Wasp Cli
 
-- [create:setting_fields|CommandCreateSettingFields]
+- [[create:setting_fields|CommandCreateSettingFields]]
 
 ```bash
 php cli/wasp create:setting_fields "Tracking Codes" wasp-wasp-dashboard-setting
