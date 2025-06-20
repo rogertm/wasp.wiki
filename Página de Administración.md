@@ -4,7 +4,7 @@ Para crear una **Página de Administración** debemos crear una clase hija de `W
 
 ### Wasp Cli
 
-- [[create:admin_page|CommandCreateAdminPage.md]]
+- [[create:admin_page|CommandCreateAdminPage]]
 
 ```bash
 php cli/wasp create:admin_page "WASP Dashboard"
