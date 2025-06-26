@@ -12,11 +12,7 @@ project:rename [options] [--] <project_name>
 
 ### Argumentos
 
-- `name` Nombre del nuevo plugin (ej: "Wasp Child")
-
-```bash
-project_name	Nuevo nombre para este proyecto (ej: "My Awesome Plugin")
-```
+- `project_name` Nuevo nombre para este proyecto (ej: "My Awesome Plugin")
 
 ### Opciones
 
