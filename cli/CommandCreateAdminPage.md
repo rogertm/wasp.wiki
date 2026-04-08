@@ -2,7 +2,7 @@
 
 ### Descripción
 
-Crea un nuevo archivo de clase para **Página de Administración** usando la configuración del proyecto
+Crea una clase para una **Página de Administración**.
 
 ### Uso
 
@@ -12,49 +12,40 @@ create:admin_page [options] [--] <name> [<project>]
 
 ### Argumentos
 
-- `name` Nombre de la página de administración (ej: "WASP Dashboard")
-- `project`  Slug del proyecto donde se debe crear esta página de administración (ej: `wasp-child`). El valor predeterminado es `wasp`.
+- `name` Nombre de la página (ej: `"WASP Dashboard"`).
+- `project` Slug del proyecto destino (ej: `wasp-child`). Si se omite, usa `wasp`.
 
 ### Opciones
 
-- `--dry-run`  Si se especifica, solo simula la creación sin escribir archivos.
-- `-h, --help` Muestra la ayuda para este comando.
+- `--dry-run` Simula la creación.
+- `-h, --help` Muestra la ayuda.
 
-### Ejemplo
+### Ejemplos
 
 ```bash
 php cli/wasp create:admin_page "WASP Dashboard"
+php cli/wasp create:admin_page "WASP Dashboard" "wasp-child"
+php cli/wasp create:admin_page "WASP Dashboard" --dry-run
 ```
 
-Crea un nuevo archivo en `wasp/classes/admin-page/wasp-class-admin-page-wasp-dashboard.php` que contiene la siguiente estructura:
+### Resultado esperado
+
+- Crea `classes/admin-page/class-{project}-admin-page-wasp-dashboard.php`.
+  - Ejemplo en WASP: `wasp/classes/admin-page/class-wasp-admin-page-wasp-dashboard.php`
+- Registra en `inc/classes.php`:
 
 ```php
-<?php
-namespace WASP\Admin;
+new {Namespace}\Admin\Admin_Page_Wasp_Dashboard;
+```
 
-use WASP\Admin\Admin_Page;
+### Fragmento de clase generada
 
+```php
 class Admin_Page_Wasp_Dashboard extends Admin_Page
 {
     public function __construct()
     {
-        parent::__construct();
-
-        $this->page_title   = __( 'WASP Dashboard Admin Page', 'wasp' );
-        $this->menu_title   = __( 'WASP Dashboard', 'wasp' );
-        $this->page_heading = __( 'WASP Dashboard Admin Page', 'wasp' );
-        $this->capability   = 'manage_options';
-        $this->menu_slug    = 'wasp-wasp-dashboard-setting';
-        $this->option_group = 'wasp_setting';
-        $this->option_name  = 'wasp_options';
-        $this->position     = 2;
+        $this->menu_slug = 'wasp-wasp-dashboard-setting';
     }
 }
 ```
-
-Se escribe una linea de inicialización de la clase en `wasp/inc/classes.php`:
-
-```php
-new WASP\Admin\Admin_Page_Wasp_Dashboard;
-```
-

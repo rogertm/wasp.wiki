@@ -4,7 +4,7 @@ Podemos agregar un submenú a la [[Página de Administración]] creando una nuev
 
 ### Wasp Cli
 
-- [[create:admin_subpage|CommandCreateAdminSubPage.md]]
+- [[create:admin_subpage|CommandCreateAdminSubPage]]
 
 ```bash
 php cli/wasp create:admin_subpage "WASP Config" wasp-wasp-dashboard-setting
@@ -45,4 +45,3 @@ Las propiedad `option_group` no debe coincidir con la propiedad de mismo nombre 
 - Ver [[Página de Administración]].
 - Ver [[Setting Fields]] para agregar campos a la **Submenú Página de Administración**.
 - Function [`add_submenu_page()`](https://developer.wordpress.org/reference/functions/add_submenu_page/).
-

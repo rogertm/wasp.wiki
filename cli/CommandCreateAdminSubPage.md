@@ -2,7 +2,7 @@
 
 ### Descripción
 
-Crea un nuevo archivo de clase para **Sub Página de Administración** usando la configuración del proyecto
+Crea una clase para una **Subpágina de Administración**.
 
 ### Uso
 
@@ -12,50 +12,42 @@ create:admin_subpage [options] [--] <name> <parent_slug> [<project>]
 
 ### Argumentos
 
-- `name` Nombre de la página de administración (ej: "WASP Config")
-- `parent_slug`  Slug de la página principal (ej: wasp-dashboard-setting)
-- `project`  Slug del proyecto donde se debe crear esta sub página de administración (ej: `wasp-child`). El valor predeterminado es `wasp`.
+- `name` Nombre de la subpágina (ej: `"WASP Config"`).
+- `parent_slug` Slug del menú padre (ej: `wasp-wasp-dashboard-setting`).
+- `project` Slug del proyecto destino (ej: `wasp-child`). Si se omite, usa `wasp`.
 
 ### Opciones
 
-- `--dry-run`  Si se especifica, solo simula la creación sin escribir archivos.
-- `-h, --help` Muestra la ayuda para este comando.
+- `--dry-run` Simula la creación.
+- `-h, --help` Muestra la ayuda.
 
-### Ejemplo
+### Ejemplos
 
 ```bash
 php cli/wasp create:admin_subpage "WASP Config" "wasp-wasp-dashboard-setting"
+php cli/wasp create:admin_subpage "WASP Config" "wasp-wasp-dashboard-setting" "wasp-child"
+php cli/wasp create:admin_subpage "WASP Config" "wasp-wasp-dashboard-setting" --dry-run
 ```
 
-Crea un nuevo archivo en `wasp/classes/admin-page/wasp-class-admin-page-wasp-config.php` que contiene la siguiente estructura:
+### Resultado esperado
+
+- Crea `classes/admin-page/class-{project}-admin-page-wasp-config.php`.
+  - Ejemplo en WASP: `wasp/classes/admin-page/class-wasp-admin-page-wasp-config.php`
+- Registra en `inc/classes.php`:
 
 ```php
-<?php
-namespace WASP\Admin;
+new {Namespace}\Admin\Admin_Page_Wasp_Config;
+```
 
-use WASP\Admin\Admin_Sub_Menu_Page;
+### Fragmento de clase generada
 
+```php
 class Admin_Page_Wasp_Config extends Admin_Sub_Menu_Page
 {
     public function __construct()
     {
-        parent::__construct();
-
-        $this->parent_slug   = 'wasp-wasp-dashboard-setting';
-        $this->page_title    = __( 'WASP Config Admin Page', 'wasp' );
-        $this->menu_title    = __( 'WASP Config', 'wasp' );
-        $this->page_heading  = __( 'WASP Config Submenu Dashboard', 'wasp' );
-        $this->capability    = 'manage_options';
-        $this->menu_slug     = 'wasp-wasp-config-subsetting';
-        $this->option_group  = 'wasp_subsetting';
-        $this->option_name   = 'wasp_options';
+        $this->parent_slug = 'wasp-wasp-dashboard-setting';
+        $this->menu_slug = 'wasp-wasp-config-subsetting';
     }
 }
-
-```
-
-Se escribe una linea de inicialización de la clase en `wasp/inc/classes.php`:
-
-```php
-new WASP\Admin\Admin_Page_Wasp_Config;
 ```

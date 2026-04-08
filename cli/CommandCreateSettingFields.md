@@ -2,8 +2,7 @@
 
 ### Descripción
 
-Crea una nueva clase de *Setting Fields* usando la configuración del proyecto.
-
+Crea una clase de **Setting Fields** para una página o subpágina de administración.
 
 ### Uso
 
@@ -13,59 +12,42 @@ create:setting_fields [options] [--] <section> <page_slug> [<project>]
 
 ### Argumentos
 
-- `section` Nombre de la sección (ej: "My Section Fields")
-- `page_slug` Slug de la página de administración donde aparecerá esta sección (ej: `wasp-wasp-dashboard-setting`)
-- `project`  Slug del proyecto donde se debe crear el *Setting Fields* (ej: `wasp-child`). El valor predeterminado es `wasp`.
-
+- `section` Nombre de la sección (ej: `"Tracking Codes"`).
+- `page_slug` Slug de la página de ajustes (ej: `wasp-dashboard-setting`).
+- `project` Slug del proyecto destino (ej: `wasp-child`). Si se omite, usa `wasp`.
 
 ### Opciones
 
-- `--subpage` Flag para indicar que estos campos pertenecen a una sub página de administración
-- `--dry-run`  Si se especifica, solo simula la creación sin escribir archivos.
-- `-h, --help` Muestra la ayuda para este comando.
+- `--subpage` Indica que pertenece a una subpágina (ajusta `option_group` y `option_name`).
+- `--dry-run` Simula la creación.
+- `-h, --help` Muestra la ayuda.
 
-### Ejemplo
+### Ejemplos
 
 ```bash
-php cli/wasp create:setting_fields "Tracking Codes" "wasp-wasp-dashboard-setting"
+php cli/wasp create:setting_fields "Tracking Codes" "wasp-dashboard-setting"
+php cli/wasp create:setting_fields "Tracking Codes" "wasp-dashboard-setting" --subpage
+php cli/wasp create:setting_fields "Tracking Codes" "wasp-dashboard-setting" "wasp-child"
 ```
 
-Crea un archivo en `wasp/classes/setting-fields/class-wasp-setting-fields-tracking-codes.php` con la siguiente estructura:
+### Resultado esperado
+
+- Crea `classes/setting-fields/class-{project}-setting-fields-tracking-codes.php`.
+  - Ejemplo en WASP: `wasp/classes/setting-fields/class-wasp-setting-fields-tracking-codes.php`
+- Registra en `inc/classes.php`:
 
 ```php
-<?php
-namespace WASP\Setting_Fields;
+new {Namespace}\Setting_Fields\Setting_Fields_Tracking_Codes;
+```
 
-use WASP\Setting_Fields\Setting_Fields;
+### Fragmento de clase generada
 
+```php
 class Setting_Fields_Tracking_Codes extends Setting_Fields
 {
     public function __construct()
     {
-        parent::__construct();
-
-        $this->slug          = 'wasp-wasp-dashboard-setting';
-        $this->option_group  = 'wasp_setting';
-        $this->option_name   = 'wasp_options';
-        $this->section_id    = 'tracking-codes-section-id';
-        $this->section_title = __( 'Tracking Codes', 'wasp' );
-        $this->field_id      = 'tracking-codes-field-id';
-        $this->field_title   = __( 'Tracking Codes fields', 'wasp' );
-    }
-
-    public function fields()
-    {
-        $fields = array(
-            // Define your custom fields here...
-        );
-
-        return apply_filters('wasp_tracking_codes_custom_fields', $fields);
+        $this->slug = 'wasp-dashboard-setting';
     }
 }
-```
-
-Se escribe una linea de inicialización de la clase en `wasp/inc/classes.php`:
-
-```php
-new WASP\Setting_Fields\Setting_Fields_Tracking_Codes;
 ```

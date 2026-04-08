@@ -2,8 +2,7 @@
 
 ### Descripción
 
-Crea una nueva clase de *Taxonomy* utilizando stubs y la configuración del proyecto.
-
+Crea una clase de **Taxonomy** y la asocia a un `object_type`.
 
 ### Uso
 
@@ -13,56 +12,42 @@ create:taxonomy [options] [--] <name> <object_type> [<project>]
 
 ### Argumentos
 
-- `name` Nombre de la taxonomía (ej: "Genre")
-- `object_type` Slug del *Custom Post Type* al que pertenece esta taxonomía (ej: "wasp-book")
-- `project`  Slug del proyecto donde se debe crear la *Taxonomy* (ej: `wasp-child`). El valor predeterminado es `wasp`.
+- `name` Nombre de la taxonomía (ej: `"Genre"`).
+- `object_type` Slug del CPT asociado (ej: `"wasp-book"`).
+- `project` Slug del proyecto destino (ej: `wasp-child`). Si se omite, usa `wasp`.
 
 ### Opciones
 
-- `--dry-run`  Si se especifica, solo simula la creación sin escribir archivos.
-- `-h, --help` Muestra la ayuda para este comando.
+- `--dry-run` Simula sin escribir archivos.
+- `-h, --help` Muestra la ayuda.
 
-### Ejemplo
+### Ejemplos
 
 ```bash
 php cli/wasp create:taxonomy "Genre" "wasp-book"
+php cli/wasp create:taxonomy "Genre" "wasp-book" "wasp-child"
+php cli/wasp create:taxonomy "Genre" "wasp-book" --dry-run
 ```
 
-Crea un archivo en `wasp/classes/taxonomy/class-wasp-taxonomy-genre.php` con la siguiente estructura:
+### Resultado esperado
+
+- Crea `classes/taxonomy/class-{project}-taxonomy-genre.php`.
+  - Ejemplo en WASP: `wasp/classes/taxonomy/class-wasp-taxonomy-genre.php`
+- Registra la clase en `inc/classes.php`:
 
 ```php
-<?php
-namespace WASP\Taxonomy;
+new {Namespace}\Taxonomy\Taxonomy_Genre;
+```
 
-use WASP\Taxonomy\Taxonomy;
+### Fragmento de clase generada
 
+```php
 class Taxonomy_Genre extends Taxonomy
 {
     public function __construct()
     {
-        parent::__construct();
-
-        // Taxonomy slug
-        $this->taxonomy    = 'wasp-genre';
-
-        // Object type asociado
+        $this->taxonomy = 'wasp-genre';
         $this->object_type = 'wasp-book';
-
-        // Taxonomy labels
-        $this->labels = array(
-            'name' => _x( 'Genre', 'Taxonomy general name', 'wasp' )
-        );
-
-        // Taxonomy arguments
-        $this->args = array(
-            'public' => true
-        );
     }
 }
-```
-
-Se escribe una linea de inicialización de la clase en `wasp/inc/classes.php`:
-
-```php
-new WASP\Taxonomy\Taxonomy_Genre;
 ```

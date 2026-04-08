@@ -107,16 +107,17 @@ else
 /** Your code goes here 😎 */
 ```
 
-## Wasp Cli
+## Wasp CLI
 
-Puedes usar WASP desde la línea de comandos para generar tus clases, incluso crear un nuevo plugin que herede todas las funcionalidades de WASP. Para ello debes instalar **Wasp Cli**  usando **Composer**.
+Puedes usar WASP desde la línea de comandos para generar clases y crear *child plugins*. Instala dependencias y verifica la CLI:
 
 ```bash
-$ cd /path/to/your/wordpress-site/wp-content/plugins/wasp
-$ composer install
+cd /path/to/your/wordpress-site/wp-content/plugins/wasp
+composer install
+php cli/wasp list
 ```
 
-Una vez instaladas las dependencias puedes usar Wasp Cli desde la línea de comandos:
+Ejemplo rápido:
 
 ```bash
 php cli/wasp create:post_type "Book"
@@ -126,23 +127,25 @@ php cli/wasp create:post_type "Book"
 
 ### `project:`
 
-- `project:new`  Crea un nuevo **child plugin** que hereda de WASP
-- `project:rename` Renombra cadenas y archivos en este plugin usando la configuración existente
+- `project:new` Crea un nuevo **child plugin** que hereda de WASP.
+- `project:rename` Renombra cadenas y archivos en este plugin usando la configuración existente.
 
 ### `create:`
 
-- `create:admin_page` Crea un nuevo archivo de clase para **Página de Administración** usando la configuración del proyecto
-- `create:admin_subpage` Crea un nuevo archivo de clase para **Subpágina de Administración** usando la configuración del proyecto
-- `create:meta_box` Crea una nueva clase para **Meta Box** usando stubs y la configuración del proyecto
-- `create:post_type` Crea una nueva clase para **Custom Post Type** usando stubs y la configuración del proyecto
-- `create:setting_fields` Crea un nuevo archivo de clase para **Settings Fields** usando la configuración del proyecto
-- `create:taxonomy` Crea una nueva clase para **Taxonomy** usando stubs y la configuración del proyecto
-- `create:term_meta` Crea un nuevo archivo de clase para **Term Meta** usando la configuración del proyecto
-- `create:user_meta` Crea un nuevo archivo de clase para **User Meta** usando la configuración del proyecto
+- `create:admin_page` Crea una clase para **Página de Administración**.
+- `create:admin_subpage` Crea una clase para **Subpágina de Administración**.
+- `create:setting_fields` Crea una clase para **Setting Fields**.
+- `create:post_type` Crea una clase para **Custom Post Type**.
+- `create:meta_box` Crea una clase para **Meta Box**.
+- `create:taxonomy` Crea una clase para **Taxonomy**.
+- `create:term_meta` Crea una clase para **Term Meta**.
+- `create:user_meta` Crea una clase para **User Meta**.
+- `create:shortcode` Crea una clase para **Shortcode** y su template.
+- `create:custom_columns` Crea una clase para **Custom Columns**.
 
-### Nota:
+### Nota
 
-En cada página de esta documentación se muestra un ejemplo básico de cómo usar **Wasp Cli** para crear la clase en cuestión. Cada comando generará un archivo de clase que se guardará en el directorio correspondiente (ej: `wasp/classes/post-type/class-wasp-post-type-book.php`) y se escribirá la inicialización de dicha clase en `wasp/inc/classes.php`. Vea el apartado dedicado a **[[Wasp Cli]]** para más detalles.
+Cada comando genera archivos base en el directorio correspondiente y registra la clase en `inc/classes.php`. Consulta **[[Wasp Cli]]** para ejemplos completos, `--dry-run`, uso con `<project>` y autocompletado.
 
 ##  Licencia
 

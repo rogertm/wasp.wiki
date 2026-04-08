@@ -2,7 +2,7 @@
 
 ### Descripción
 
-Crea una nueva clase de *Custom Post Type* utilizando stubs y la configuración del proyecto.
+Crea una clase de **Custom Post Type** usando *stubs* y la configuración actual.
 
 ### Uso
 
@@ -12,53 +12,52 @@ create:post_type [options] [--] <name> [<project>]
 
 ### Argumentos
 
-- `name` Nombre del *Custom Post Type* (ej "Book")
-- `project`  Slug del proyecto donde se debe crear el *Custom Post Type* (ej: `wasp-child`). El valor predeterminado es `wasp`.
+- `name` Nombre del CPT (ej: `"Book"`).
+- `project` Slug del proyecto destino (ej: `wasp-child`). Si se omite, usa `wasp`.
 
 ### Opciones
 
-- `--dry-run`  Si se especifica, solo simula la creación sin escribir archivos.
-- `-h, --help` Muestra la ayuda para este comando.
+- `--dry-run` Simula la creación sin escribir archivos.
+- `-h, --help` Muestra la ayuda.
 
-### Ejemplo
+### Ejemplos
+
+Plugin actual:
 
 ```bash
-php cli/wasp create:post_type "Book" 
+php cli/wasp create:post_type "Book"
 ```
 
-Crea un archivo en `wasp/classes/post-type/class-wasp-post-type-book.php` con la siguiente estructura:
+En un *child plugin*:
+
+```bash
+php cli/wasp create:post_type "Book" "wasp-child"
+```
+
+Simulación:
+
+```bash
+php cli/wasp create:post_type "Book" --dry-run
+```
+
+### Resultado esperado
+
+- Crea `classes/post-type/class-{project}-post-type-book.php`.
+  - Ejemplo en WASP: `wasp/classes/post-type/class-wasp-post-type-book.php`
+- Agrega en `inc/classes.php`:
 
 ```php
-<?php
-namespace WASP\Post_Type;
+new {Namespace}\Post_Type\Post_Type_Book;
+```
 
-use WASP\Posts\Post_Type;
+### Fragmento de clase generada
 
+```php
 class Post_Type_Book extends Post_Type
 {
     public function __construct()
     {
-        parent::__construct();
-
-        // CPT slug
         $this->post_type = 'wasp-book';
-
-        // CPT labels
-        $this->labels = array(
-            'name' => _x( 'Book', 'Post type general name', 'wasp' )
-        );
-
-        // CPT arguments
-        $this->args = array(
-            'public' => true
-        );
     }
 }
 ```
-
-Se escribe una linea de inicialización de la clase en `wasp/inc/classes.php`:
-
-```php
-new WASP\Post_Type\Post_Type_Book;
-```
-

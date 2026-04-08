@@ -2,7 +2,7 @@
 
 ### Descripción
 
-Cambia el nombre de las cadenas de texto y los archivos en este plugin utilizando la configuración existente
+Renombra cadenas y archivos del plugin actual usando la configuración existente (por defecto `cli/config.json`).
 
 ### Uso
 
@@ -12,20 +12,42 @@ project:rename [options] [--] <project_name>
 
 ### Argumentos
 
-- `project_name` Nuevo nombre para este proyecto (ej: "My Awesome Plugin")
+- `project_name` Nuevo nombre del proyecto (ej: `"My Awesome Plugin"`).
 
 ### Opciones
 
-- `--dry-run` Si se especifica, solo muestra los archivos que se modificarán sin modificar nada.
-- `--backup`  Genera una copia de seguridad en `backup/{timestamp}/` antes de renombrar.
-- `--config=CONFIG`  Ruta al archivo de configuración JSON (predeterminado: `cli/config.json`) 
-- `-h, --help` Muestra la ayuda para este comando.
+- `--dry-run` Muestra los cambios sin modificar archivos.
+- `--backup` Crea una copia en `backup/{timestamp}/` antes de renombrar.
+- `--config=CONFIG` Ruta al archivo JSON de configuración (default: `cli/config.json`).
+- `-h, --help` Muestra la ayuda del comando.
 
-### Ejemplo
+### Ejemplos
+
+Simular cambios:
 
 ```bash
-php cli/wasp project:rename "My Awesome Plugin"
+php cli/wasp project:rename "My Awesome Plugin" --dry-run
 ```
 
-Este comando reemplaza todas las cadenas de texto "WASP" por "My Awesome Plugin", asegurándose de convertir los namespaces, nombres de clases, prefijos de funciones, text domains y nombres de archivos dentro del directorio `classes/`.
+Renombrar con backup:
 
+```bash
+php cli/wasp project:rename "My Awesome Plugin" --backup
+```
+
+Usar un archivo de configuración alternativo:
+
+```bash
+php cli/wasp project:rename "My Awesome Plugin" --config=cli/config.json
+```
+
+### Resultado esperado
+
+El comando:
+
+- Actualiza contenidos en archivos `*.php`, `*.js`, `*.css` (excepto `vendor`, `node_modules`, `backup`, `cli`, `.git`).
+- Renombra archivos con el *slug* anterior dentro de `classes/`.
+- Renombra archivos `*.php` de la raíz que contengan el *slug* anterior.
+- Actualiza `cli/config.json` con los nuevos valores (`namespace`, `slug`, `function_prefix`, `text_domain`).
+
+> Recomendación: ejecuta primero con `--dry-run` y luego con `--backup`.

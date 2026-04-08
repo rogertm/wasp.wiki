@@ -12,7 +12,9 @@
     - [[create:taxonomy|CommandCreateTaxonomy]]
     - [[create:term_meta|CommandCreateTermMeta]]
     - [[create:user_meta|CommandCreateUserMeta]]
-
+    - [[create:custom_columns|CommandCreateCustomColumns]]
+    - [[create:shortcode|CommandCreateShortcode]]
+    
 * [[Página de Administración]]
 * [[Submenú Página de Administración]]
 * [[Setting Fields]]
@@ -23,4 +25,3 @@
 * [[Term Meta]]
 * [[User Meta]]
 * [[Namespaces & Classes]]
-

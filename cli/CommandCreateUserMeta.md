@@ -2,8 +2,7 @@
 
 ### Descripción
 
-Crea una nueva clase de *User Meta* utilizando stubs y la configuración del proyecto.
-
+Crea una clase de **User Meta**.
 
 ### Uso
 
@@ -13,44 +12,40 @@ create:user_meta [options] [--] <name> [<project>]
 
 ### Argumentos
 
-- `name` Nombre del campo *User Meta* (ej: "My Custom Field")
-- `project`  Slug del proyecto donde se debe crear el campo *User Meta* (ej: `wasp-child`). El valor predeterminado es `wasp`.
-
+- `name` Nombre del User Meta (ej: `"Address"`).
+- `project` Slug del proyecto destino (ej: `wasp-child`). Si se omite, usa `wasp`.
 
 ### Opciones
 
-- `--dry-run`  Si se especifica, solo simula la creación sin escribir archivos.
-- `-h, --help` Muestra la ayuda para este comando.
+- `--dry-run` Simula la creación.
+- `-h, --help` Muestra la ayuda.
 
-### Ejemplo
+### Ejemplos
 
 ```bash
 php cli/wasp create:user_meta "Address"
+php cli/wasp create:user_meta "Address" "wasp-child"
+php cli/wasp create:user_meta "Address" --dry-run
 ```
 
-Crea un archivo en `wasp/classes/user-meta/class-wasp-term-meta-address.php` con la siguiente estructura:
+### Resultado esperado
+
+- Crea `classes/user-meta/class-{project}-user-meta-address.php`.
+  - Ejemplo en WASP: `wasp/classes/user-meta/class-wasp-user-meta-address.php`
+- Registra en `inc/classes.php`:
 
 ```php
-<?php
-namespace WASP\Users;
+new {Namespace}\Users\User_Meta_Address;
+```
 
-use WASP\Users\User_Meta;
+### Fragmento de clase generada
 
+```php
 class User_Meta_Address extends User_Meta
 {
     public function fields()
     {
-        $fields = array(
-            // Define your custom fields here...
-        );
-
-        return apply_filters('wasp_address_user_meta_fields', $fields);
+        return apply_filters('wasp_address_user_meta_fields', array());
     }
 }
-```
-
-Se escribe una linea de inicialización de la clase en `wasp/inc/classes.php`:
-
-```php
-new WASP\Users\User_Meta_Address;
 ```
